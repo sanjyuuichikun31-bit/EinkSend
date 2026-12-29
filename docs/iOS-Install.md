@@ -1,4 +1,6 @@
-# 在 iPhone 或 iPad 上自签安装 EinkSend 1.0
+# 在 iPhone 或 iPad 上自签安装墨驿 · EinkSend 1.0
+
+桌面和系统分享菜单显示「墨驿」，Xcode 中的工程和方案仍叫 EinkSend。
 
 这份指南供本人设备测试使用。需要 Mac、支持 Icon Composer 且兼容设备系统的 Xcode、Apple 账户，以及 iOS / iPadOS 16 或更新系统的设备。首次配对请准备数据线。没有 Mac 的用户暂时无法按本指南安装。请勿向他人提供密码、验证码、证书或私钥。
 

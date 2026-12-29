@@ -3,7 +3,7 @@ set -eu
 cd "$(dirname "$0")"
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
-bundle="$stage/EinkSend.app"
+bundle="$stage/墨驿.app"
 app="$bundle/Contents"
 mkdir -p "$app/MacOS" "$app/Resources"
 cp AppIcon.icns Assets.car "$app/Resources/"
@@ -11,9 +11,10 @@ cat >"$app/Info.plist" <<'PLIST'
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>EinkSend</string>
 <key>CFBundleIdentifier</key><string>local.einkmate.connect</string>
-<key>CFBundleName</key><string>EinkSend</string>
+<key>CFBundleName</key><string>墨驿</string>
+<key>CFBundleDisplayName</key><string>墨驿</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>302</string>
+<key>CFBundleVersion</key><string>303</string>
 <key>NSLocalNetworkUsageDescription</key><string>发现并连接局域网内的阅读器。</string>
 <key>NSBonjourServices</key><array><string>_einksend._tcp</string></array>
 <key>LSMinimumSystemVersion</key><string>14.0</string>

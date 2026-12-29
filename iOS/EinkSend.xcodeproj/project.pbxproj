@@ -237,7 +237,7 @@
 				<key>CODE_SIGN_STYLE</key>
 				<string>Automatic</string>
 				<key>CURRENT_PROJECT_VERSION</key>
-				<string>173</string>
+				<string>174</string>
 				<key>INFOPLIST_FILE</key>
 				<string>Info.plist</string>
 				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
@@ -269,7 +269,7 @@
 				<key>CODE_SIGN_STYLE</key>
 				<string>Automatic</string>
 				<key>CURRENT_PROJECT_VERSION</key>
-				<string>173</string>
+				<string>174</string>
 				<key>INFOPLIST_FILE</key>
 				<string>Info.plist</string>
 				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
@@ -361,7 +361,7 @@
 				<key>CODE_SIGN_STYLE</key>
 				<string>Automatic</string>
 				<key>CURRENT_PROJECT_VERSION</key>
-				<string>173</string>
+				<string>174</string>
 				<key>INFOPLIST_FILE</key>
 				<string>Share.plist</string>
 				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
@@ -395,7 +395,7 @@
 				<key>CODE_SIGN_STYLE</key>
 				<string>Automatic</string>
 				<key>CURRENT_PROJECT_VERSION</key>
-				<string>173</string>
+				<string>174</string>
 				<key>INFOPLIST_FILE</key>
 				<string>Share.plist</string>
 				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
@@ -552,7 +552,7 @@
 				<key>CODE_SIGN_STYLE</key>
 				<string>Automatic</string>
 				<key>CURRENT_PROJECT_VERSION</key>
-				<string>173</string>
+				<string>174</string>
 				<key>INFOPLIST_FILE</key>
 				<string>Files.plist</string>
 				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
@@ -586,7 +586,7 @@
 				<key>CODE_SIGN_STYLE</key>
 				<string>Automatic</string>
 				<key>CURRENT_PROJECT_VERSION</key>
-				<string>173</string>
+				<string>174</string>
 				<key>INFOPLIST_FILE</key>
 				<string>Files.plist</string>
 				<key>PRODUCT_BUNDLE_IDENTIFIER</key>

@@ -274,7 +274,7 @@ struct Destination: Codable, Identifiable {
   let id: String, ip: String, name: String
   var title: String { name + " · " + String(id.prefix(6)) }
   func connect() async throws -> String {
-    guard local(ip), let key = try credential(id) else { throw Problem("请在 EinkSend 中连接这台阅读器。") }
+    guard local(ip), let key = try credential(id) else { throw Problem("请在墨驿中连接这台阅读器。") }
     let response = try await call(
       URL(string: "https://\(ip):8788/health")!, id, ["X-EinkMate-Token": key])
     guard response["resume"] as? Bool == true else { throw Problem("需要新版接收端。") }

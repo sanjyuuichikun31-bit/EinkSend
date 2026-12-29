@@ -14,7 +14,7 @@ def make_project(team='',provider=True,icon='EinkSend.icon'):
  o[k(2)]['children'].append(config)
  app=o[k(4)]
  for i in [22,23]:
-  s=o[k(i)]['buildSettings'];s.update(CURRENT_PROJECT_VERSION='173',CODE_SIGN_ENTITLEMENTS='Shared.entitlements')
+  s=o[k(i)]['buildSettings'];s.update(CURRENT_PROJECT_VERSION='174',CODE_SIGN_ENTITLEMENTS='Shared.entitlements')
   if team:s['DEVELOPMENT_TEAM']=team
   if provider:s['SWIFT_ACTIVE_COMPILATION_CONDITIONS']='$(inherited) ES_FILES'
  bundle='$(EINKSEND_ID)'
@@ -31,7 +31,7 @@ def make_project(team='',provider=True,icon='EinkSend.icon'):
  for name in (['Share','Files'] if provider else ['Share']):
   share=name=='Share'
   extinfo={a:b for a,b in info.items() if a.startswith(('CFBundle','NSBonjour','NSLocal','NSAppTransport'))}
-  extinfo.update(CFBundleDisplayName='EinkSend',CFBundlePackageType='XPC!')
+  extinfo.update(CFBundleDisplayName='墨驿',CFBundlePackageType='XPC!')
   ext=dict(NSExtensionPointIdentifier='com.apple.share-services' if share else 'com.apple.fileprovider-nonui',NSExtensionPrincipalClass='$(PRODUCT_MODULE_NAME).'+name+'Extension')
   if share:ext['NSExtensionAttributes']=dict(NSExtensionActivationRule=dict(NSExtensionActivationSupportsFileWithMaxCount=20,NSExtensionActivationSupportsImageWithMaxCount=20,NSExtensionActivationSupportsMovieWithMaxCount=20))
   else:ext.update(NSExtensionFileProviderSupportsEnumeration=True)

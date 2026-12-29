@@ -166,7 +166,7 @@ final class Discovery: NSObject, ObservableObject, NetServiceBrowserDelegate, Ne
       switch state {
       case .waiting(let error), .failed(let error):
         self.stage = "本地网络暂不可用"
-        self.failure = "请在「设置 → 隐私与安全性 → 本地网络」检查 EinkSend。\n\(error)"
+        self.failure = "请在「设置 → 隐私与安全性 → 本地网络」检查墨驿。\n\(error)"
       default: break
       }
     }
@@ -245,7 +245,7 @@ final class Discovery: NSObject, ObservableObject, NetServiceBrowserDelegate, Ne
   func netServiceBrowser(_ browser: NetServiceBrowser, didNotSearch errorDict: [String: NSNumber]) {
     guard browser === self.browser else { return }
     stage = "发现服务启动失败"
-    failure = "请检查 EinkSend 的本地网络权限（\(errorDict[NetService.errorCode]?.intValue ?? 0)）。"
+    failure = "请检查墨驿的本地网络权限（\(errorDict[NetService.errorCode]?.intValue ?? 0)）。"
   }
   func netServiceBrowser(
     _ browser: NetServiceBrowser, didFind service: NetService, moreComing: Bool
@@ -353,7 +353,7 @@ struct Readers: View {
     guard let ticket = PairTicket(raw) else {
       issue =
         raw.hasPrefix("ES2:") || raw.hasPrefix("ES1:")
-        ? "旧版阅读器请点设备名称配对，首页扫码需阅读器 3.1。" : "未识别到有效的 EinkSend 配对码，请在阅读器上重新点「添加设备」。"
+        ? "旧版阅读器请点设备名称配对，请更新阅读器接收端后再扫码。" : "未识别到有效的墨驿配对码，请在阅读器上重新点「添加设备」。"
       return
     }
     let pin = ticket.fingerprint
@@ -667,7 +667,7 @@ struct Readers: View {
               .vertical, 10)
         }
       }
-      .navigationTitle(width == .regular ? "传书" : "EinkSend")
+      .navigationTitle(width == .regular ? "传书" : "墨驿")
       .toolbar {
         ToolbarItemGroup(placement: .navigationBarTrailing) {
           Button(action: addReader) { Label("扫码添加", systemImage: "qrcode.viewfinder") }
@@ -741,7 +741,7 @@ struct Readers: View {
               Label("手动连接", systemImage: "network")
             }
           }
-        }.navigationTitle("EinkSend").disabled(busy)
+        }.navigationTitle("墨驿 · EinkSend").disabled(busy)
       } detail: {
         stack
       }
@@ -1750,7 +1750,7 @@ private struct QuickSendSettings: View {
       } footer: {
         Text(
           automatic
-            ? "从系统分享菜单点 EinkSend，文件会直接发给勾选的每台阅读器。首页的勾选不受影响。"
+            ? "从系统分享菜单点墨驿，文件会直接发给勾选的每台阅读器。首页的勾选不受影响。"
             : "每次分享时手动勾选一台或多台阅读器，确认后发送。")
       }
       if readers.isEmpty {

@@ -22,7 +22,7 @@ final class StatusDropView: NSView {
   override init(frame frameRect: NSRect) {
     super.init(frame: frameRect)
     registerForDraggedTypes([.fileURL, NSPasteboard.PasteboardType("NSFilenamesPboardType")])
-    toolTip = "EinkSend · 拖入文件直接发送，点击查看队列"
+    toolTip = "墨驿 · EinkSend · 拖入文件直接发送，点击查看队列"
   }
   required init?(coder: NSCoder) { fatalError("init(coder:) not supported") }
   static func files(_ pasteboard: NSPasteboard) -> [URL] {
@@ -84,7 +84,7 @@ final class StatusDropView: NSView {
     let item = NSStatusBar.system.statusItem(withLength: 30)
     self.item = item
     guard let button = item.button else { return }
-    button.image = NSImage(systemSymbolName: "book.closed", accessibilityDescription: "EinkSend")
+    button.image = NSImage(systemSymbolName: "book.closed", accessibilityDescription: "墨驿 · EinkSend")
     button.image?.isTemplate = true
     let target = StatusDropView(frame: button.bounds)
     target.autoresizingMask = [.width, .height]

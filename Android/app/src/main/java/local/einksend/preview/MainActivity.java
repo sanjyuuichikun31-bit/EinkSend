@@ -92,7 +92,7 @@ public class MainActivity extends Activity {
         for(int y=0;y<33;y++)for(int x=0;x<33;x++)if(qr[y][x])
             canvas.drawRect((4+x)*scale,(4+y)*scale,(5+x)*scale,(5+y)*scale,ink);
         ImageView view=new ImageView(this);view.setImageBitmap(img);view.setContentDescription("一次性配对二维码");
-        panel.addView(txt("iPhone 或 iPad · 打开 EinkSend，点右上角扫码",16,true));
+        panel.addView(txt("iPhone 或 iPad · 打开墨驿，点右上角扫码",16,true));
         panel.addView(view);
     }
     panel.addView(txt("Mac 或手动配对 · 核对指纹后输入",15,true));panel.addView(pin);
@@ -146,7 +146,7 @@ public class MainActivity extends Activity {
     lastStatus=ReceiverService.status;lastAddress=ReceiverService.address;
     boolean allowed=ReceiverService.storageAllowed(this),on=!ReceiverService.status.equals("未启动"),ready=!ReceiverService.address.isEmpty();
     ScrollView sc=new ScrollView(this);LinearLayout b=box(false);sc.setBackgroundColor(Color.WHITE);sc.addView(b);int g=dp(22);b.setPadding(g,g,g,g);
-    LinearLayout top=box(true);stretch(top,txt("EinkSend",25,true));TextView name=txt(ReceiverService.name(this)+"  〉",15,false);name.setMaxWidth(getResources().getDisplayMetrics().widthPixels/2);name.setOnClickListener(v->rename());top.addView(name);b.addView(top);line(b);
+    LinearLayout top=box(true);stretch(top,txt("墨驿",25,true));TextView name=txt(ReceiverService.name(this)+"  〉",15,false);name.setMaxWidth(getResources().getDisplayMetrics().widthPixels/2);name.setOnClickListener(v->rename());top.addView(name);b.addView(top);line(b);
     LinearLayout hero=box(true),info=box(false);hero.setMinimumHeight(dp(168));
     info.addView(statusTitle=txt(!allowed?"允许访问文件":ready?(ReceiverService.receiving?"正在接收":"接收已开启"):on?ReceiverService.status:"接收已关闭",23,true));
     info.addView(txt(!allowed?"用于保存文件和选择接收目录。新设备默认仅能传书。":ready?"熄屏暂停，亮屏联网后恢复\n连接详情  "+(details?"−":"＋"):on?"联网后自动恢复接收":"已配对的设备仍会保留",15,false));
@@ -177,7 +177,7 @@ public class MainActivity extends Activity {
         if(getResources().getConfiguration().screenHeightDp>=760&&!logs.isEmpty()){b.addView(txt("最近接收",16,true));for(int i=0;i<Math.min(2,logs.size());i++)b.addView(txt(logs.get(i),14,false));}
     }
     LinearLayout foot=box(true);
-    stretch(foot,txt("EinkSend  1.0",13,false));
+    stretch(foot,txt("墨驿 · EinkSend 1.0",13,false));
     b.addView(foot);setContentView(sc);
  }
  protected void onCreate(Bundle saved){super.onCreate(saved);cfg=getSharedPreferences("routing",0);clients=getSharedPreferences("clients",0);getWindow().setStatusBarColor(Color.WHITE);getWindow().setNavigationBarColor(Color.WHITE);getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);}

@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EinkSend · Mac 发送练习</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>墨驿 · EinkSend · Mac 发送练习</title>
 <style>
 *{box-sizing:border-box}body{--ink:#212328;--sub:#626770;--line:#10182820;--panel:#ffffffed;--soft:#2838490b;--blue:#0065d9;--hi:#0676f316;--shadow:0 20px 60px #12253a32,0 2px 9px #12253a18; margin:0;font:13px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--ink);min-height:100vh;background:radial-gradient(ellipse at 85% -15%,#fff4d9,transparent 55%),radial-gradient(ellipse at 10% 95%,#698998,transparent 63%),linear-gradient(143deg,#b8d5d9,#b2c1d9 69%,#899dbc);padding-bottom:36px}
 body.dark{--ink:#f7f7f9;--sub:#bcc0c8;--line:#ffffff24;--panel:#26282df5;--soft:#ffffff0c;--blue:#71b6ff;--hi:#3b96ff2b;--shadow:0 19px 55px #0007,0 1px 4px #0006;background:radial-gradient(ellipse at 80% 0,#645c69,transparent 63%),linear-gradient(137deg,#243b4c,#111e29)}
@@ -72,10 +72,10 @@ body.compact .pop{height:min(324px,calc(100dvh - 60px))}.compact .hint{display:n
 .bottom{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:15px}
 @media(max-width:570px){.prefwrap{grid-template-columns:1fr;grid-template-rows:auto 1fr}.rail{padding:5px;display:flex;overflow:auto;align-items:center}.rail .lights{margin:4px}.lights i,.nav svg{display:none}.rail button.nav{width:auto;font-size:12px;padding:8px}.pane{padding:14px}.setting{flex-wrap:wrap;gap:7px}}
 </style>
-<div class="bar"><div class="line"><b>访达</b><button onclick="service()">服务</button><span class="hide sub">EinkSend　·　交互预览</span><div class="grow"></div><button id="book" title="EinkSend · 拖入文件或点按展开"></button><button id="theme" title="切换深浅色"></button><span id="time"></span></div></div>
+<div class="bar"><div class="line"><b>访达</b><button onclick="service()">服务</button><span class="hide sub">墨驿　·　交互预览</span><div class="grow"></div><button id="book" title="墨驿 · 拖入文件或点按展开"></button><button id="theme" title="切换深浅色"></button><span id="time"></span></div></div>
 <main class="desk">
 <section class="pop glass" id="pop">
-<div class="line head"><span id="brand" aria-hidden="true"></span><div class="grow"><b>EinkSend</b><small id="state"></small></div><button id="refresh" title="检查连接"></button><button id="settings" title="设置"></button><button id="close" title="收起"></button></div>
+<div class="line head"><span id="brand" aria-hidden="true"></span><div class="grow"><b>墨驿</b><small id="state"></small></div><button id="refresh" title="检查连接"></button><button id="settings" title="设置"></button><button id="close" title="收起"></button></div>
 <div id="welcome" hidden><div id="welcomeIcon"></div><b>连接你的第一台阅读器</b><small>请将两台设备接入同一 Wi-Fi，<br>在阅读器上启动接收服务。</small><button class="action" onclick="pairStart()">＋ 添加第一台阅读器</button></div><button class="dest line" id="dest" aria-expanded="false"></button><div id="choices" class="choices" hidden><div id="checklist" role="group" aria-label="接收设备"></div><div class="addrow"><button onclick="pairStart()">＋ 添加设备…</button><button onclick="settings(1)">管理设备…</button></div><div class="line tools"><small class="grow" id="summary"></small><button class="link" id="all">全选</button><button id="apply">完成</button></div></div>
 <div class="line"><button class="choose grow" id="choose"></button><button id="folder"></button></div><input type="file" multiple id="picker" hidden>
 <p class="hint sub">也可以直接拖到菜单栏图标发送</p>
@@ -83,14 +83,14 @@ body.compact .pop{height:min(324px,calc(100dvh - 60px))}.compact .hint{display:n
 <div class="section"><div class="line"><b class="grow">待发送</b><button id="pause" class="link"></button><small id="count"></small></div><div id="pending" class="scroll"></div></div>
 <div class="section"><div class="line"><button id="history" class="grow" style="text-align:left"></button><small id="total"></small></div><div id="done" class="scroll"></div></div>
 </div>
-<div class="quitline"><button class="line" id="exit" title="退出 EinkSend"><span>退出 EinkSend</span><span id="power" aria-hidden="true"></span></button></div>
+<div class="quitline"><button class="line" id="exit" title="退出 墨驿"><span>退出 墨驿</span><span id="power" aria-hidden="true"></span></button></div>
 </section>
 <section class="left"><div class="intro"><b>Mac 版　/　菜单栏设计稿</b><h1>配对一次，随时传书。</h1><p>打开「发送至」勾选阅读器，拖动文件到顶部书本图标，或在文件上点右键。</p></div>
 <div class="finder glass"><div class="line top"><i></i><i></i><i></i><b>下载</b><span class="grow"></span><small>访达示例</small></div><div id="samples"></div><div class="line service"><small class="grow">服务</small><button onclick="service()">发送至我的电纸书</button></div></div>
 <div class="tip"><a href="index.html" style="color:inherit">← 返回教程</a>　练习码 246810　<button onclick="firstRun()">模拟首次使用</button> <button onclick="location.reload()">重置预览</button> <button id="more">模拟 8 台设备</button> <button id="compact">模拟小屏</button><br>在「发送至」中添加设备，或点齿轮查看设置。<br>配对时输入演示码 246810。<br>此设计稿只模拟传输，不读取文件内容，也不连接阅读器。</div></section>
 </main><div class="glass" id="context" hidden><button onclick="service()">发送至我的电纸书</button></div>
 <dialog class="glass" id="modal"><div class="line"><h3 class="grow" id="title"></h3><button onclick="document.getElementById('modal').close()" >关闭</button></div><div id="content"></div></dialog>
-<dialog id="prefs" class="glass" aria-label="EinkSend 设置"><div class="prefwrap"><aside class="rail"><div class="lights"><button aria-label="关闭设置" title="关闭设置" onclick="document.getElementById('prefs').close()"></button><i></i><i></i></div><div id="nav" style="display:contents"></div></aside><main class="pane" id="pane"></main></div></dialog>
+<dialog id="prefs" class="glass" aria-label="墨驿 设置"><div class="prefwrap"><aside class="rail"><div class="lights"><button aria-label="关闭设置" title="关闭设置" onclick="document.getElementById('prefs').close()"></button><i></i><i></i></div><div id="nav" style="display:contents"></div></aside><main class="pane" id="pane"></main></div></dialog>
 <dialog id="pair" class="glass" aria-label="添加设备"><div id="pairbody"></div></dialog><script>
 const $=id=>document.getElementById(id),icons={power:"M12 2v10M6.3 5.5a9 9 0 1 0 11.4 0",book:"M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M4 19q0-2 2-2h13M8 3v14",reader:"M6 2h12q2 0 2 2v16q0 2-2 2H6q-2 0-2-2V4q0-2 2-2M11 19h2M7 6h10M7 9h7",refresh:"M20 9a8 8 0 1 0 0 7M20 3v6h-6",gear:"M10 2h4l.7 2.7 2 .9 2.4-1.1 2 3.5-2 1.8v4.4l2 1.8-2 3.5-2.4-1.1-2 .9L14 22h-4l-.7-2.7-2-.9-2.4 1.1-2-3.5 2-1.8V9.8L2.9 8l2-3.5 2.4 1.1 2-.9z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0",x:"M6 6l12 12M6 18L18 6",chev:"M7 9l5-5 5 5M7 15l5 5 5-5",plus:"M12 7v10M7 12h10 M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0",check:"M5 12l5 5L20 7",ok:"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M7 12l3 3 7-7",file:"M5 2h9l5 5v15H5z M14 2v6h5M8 12h8M8 16h6",folder:"M2 6q0-2 2-2h6l2 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2z",window:"M3 4h18v16H3z M3 9h18 M6 6.5h1M9 6.5h1",pause:"M8 5v14M16 5v14",play:"M7 4l12 8-12 8z",down:"M6 9l6 6 6-6",right:"M9 6l6 6-6 6",moon:"M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12z",sun:"M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2M12 21v2M1 12h2M21 12h2M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2"}
 const ic=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>',esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
@@ -180,11 +180,11 @@ function settings(section=0){
  toggle(false)
  $('nav').innerHTML=sections.map((s,i)=>btn(ic(glyph[i])+s,'settings('+i+')','nav '+(i===section?'on':''))).join('')
  let body=''
- if(section===0)body=group(sw('launch','登录 Mac 时启动 EinkSend'),sw('auto','自动连接已配对的阅读器'),sw('remember','记住上次勾选的发送设备'))+'<p>关闭记忆后，下次启动时使用默认设备。可在「设备管理」里指定。</p><h4>通知</h4>'+group(sw('notice','传输完成时通知我'),sw('sound','播放完成提示音'))
+ if(section===0)body=group(sw('launch','登录 Mac 时启动 墨驿'),sw('auto','自动连接已配对的阅读器'),sw('remember','记住上次勾选的发送设备'))+'<p>关闭记忆后，下次启动时使用默认设备。可在「设备管理」里指定。</p><h4>通知</h4>'+group(sw('notice','传输完成时通知我'),sw('sound','播放完成提示音'))
  if(section===1)body='<div class="line"><b class="grow">已配对 · '+devices.length+'</b>'+btn('＋ 添加设备','pairStart()','action')+'</div><p>点按设备查看授权和接收目录，或修改显示名称。</p>'+(devices.length?group(...devices.map((d,i)=>setting(dot(online[i])+esc(d)+(i===primary?'　<small style="display:inline;color:var(--blue)">默认</small>':'')+'<small>'+(online[i]?'在线':'离线')+' · '+(i<2?'文件管理':'仅传书')+'</small>',btn('详情　›','detail('+i+')')))):'<div class="hero">'+ic('reader')+'还没有已配对的阅读器</div>')
  if(section===2)body=group(sw('queue','离线设备的任务加入等待队列'),sw('resume','恢复连接后继续发送'),sw('retry','传输失败后自动重试'))+'<h4>文件和记录</h4>'+group(pickOne('duplicate','遇到同名文件',['自动重命名','每次询问','覆盖原文件']),pickOne('days','保留传输记录',['7 天','30 天','90 天','永久']))+'<p>HTTPS 加密和 SHA-256 完整性校验始终开启。</p>'
  if(section===3)body=group(sw('finder','Finder 右键 · 发送至我的电纸书'),sw('drop','拖到菜单栏图标发送'),pickOne('keys','打开菜单栏面板',['未设置','⌥ ⇧ E','⌃ ⌥ B','⌃ ⇧ S']))+'<p>两个发送入口共用「发送至」中勾选的设备。未选择设备时先打开清单。</p>'
- if(section===4)body='<div class="hero">'+ic('book')+'<b style="font-size:20px">EinkSend</b><small>Mac 版 · 3.0 设计预览</small></div>'+group(setting('版本更新',btn('检查更新','aboutInfo(0)')),setting('隐私说明',btn('查看','aboutInfo(1)')),setting('诊断日志',btn('预览导出内容','aboutInfo(2)')))+'<p id="aboutinfo"></p>'
+ if(section===4)body='<div class="hero">'+ic('book')+'<b style="font-size:20px">墨驿</b><small>Mac 版 · 1.0 设计预览</small></div>'+group(setting('版本更新',btn('检查更新','aboutInfo(0)')),setting('隐私说明',btn('查看','aboutInfo(1)')),setting('诊断日志',btn('预览导出内容','aboutInfo(2)')))+'<p id="aboutinfo"></p>'
  $('pane').innerHTML='<h2>'+sections[section]+'</h2>'+body+'<p>交互稿 · 仅在本次预览中生效，不会修改系统设置。</p>'
  $('pane').scrollTop=0
  if(!$('prefs').open)$('prefs').showModal()
@@ -236,7 +236,7 @@ function firstRun(){
 let exited=false
 function quit(){
  exited=true;$('close').onclick();$('book').hidden=true
- modalPage('已模拟退出 EinkSend','<p>菜单栏图标已隐藏，模拟传输已停止。</p><button class="action" id="restart">重新打开预览</button>')
+ modalPage('已模拟退出 墨驿','<p>菜单栏图标已隐藏，模拟传输已停止。</p><button class="action" id="restart">重新打开预览</button>')
  $('restart').onclick=restart
 }
 function restart(){exited=false;$('modal').close();$('book').hidden=false;$('pop').hidden=false}

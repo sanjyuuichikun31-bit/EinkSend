@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>EinkSend</string>
+	<string>墨驿</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -35,6 +35,6 @@
 		<string>$(PRODUCT_MODULE_NAME).FilesExtension</string>
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>通过局域网发现附近开启 EinkSend 的阅读器。</string>
+	<string>通过局域网发现附近开启墨驿 的阅读器。</string>
 </dict>
 </plist>

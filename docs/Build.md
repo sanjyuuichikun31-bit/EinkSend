@@ -1,4 +1,4 @@
-# 从源码构建
+# 从源码构建墨驿 · EinkSend
 
 以下命令均从仓库根目录开始，在 macOS 终端运行。三个子项目可以独立构建。要实际传书，至少需要安卓接收端和一个苹果客户端。
 
@@ -21,7 +21,7 @@ bash Android/build.sh
 bash macOS/build-mac.sh
 ```
 
-展开 macOS/EinkSend-Mac-1.0.zip，将应用放入「应用程序」并打开。此构建只做本机临时签名，未公证。Mac 应用使用目录中的 AppIcon.icns 和 Assets.car，分层图标源文件见 iOS/EinkSend.icon。
+展开 macOS/EinkSend-Mac-1.0.zip，将「墨驿.app」放入「应用程序」并打开。此构建只做本机临时签名，未公证。Mac 应用使用目录中的 AppIcon.icns 和 Assets.car，分层图标源文件见 iOS/EinkSend.icon。
 
 ## iPhone 和 iPad
 

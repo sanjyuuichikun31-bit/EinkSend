@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EinkSend · 阅读器接收练习</title>
+<title>墨驿 · EinkSend · 阅读器接收练习</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#e7eae5;color:#202a27;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;padding:0}button:focus-visible,input:focus-visible{outline:3px solid #598770;outline-offset:2px}button:disabled{opacity:.45;cursor:default}svg{display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:1.38em;height:1.38em;flex:none}
 .shell{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:28px 24px 36px;gap:clamp(32px,7vw,112px);background:radial-gradient(ellipse at 73% 40%,#f9f9f4,transparent 59%)}
@@ -32,7 +32,7 @@ h1{font-weight:600;font-size:30px;letter-spacing:-1px;margin:36px 0 6px}aside p{
 .editor #warn{font-size:.82em}
 </style></head>
 <body><div class="shell">
-<aside><a href="index.html" style="color:inherit">← 返回传书教程</a><header><span id="brand"></span>EinkSend <small>接收练习</small></header><h1>阅读器端</h1><p>点按模拟墨水屏，体验接收、配对与文件分类。两台阅读器各自保留设置。</p>
+<aside><a href="index.html" style="color:inherit">← 返回传书教程</a><header><span id="brand"></span>墨驿 <small>接收练习</small></header><h1>阅读器端</h1><p>点按模拟墨水屏，体验接收、配对与文件分类。两台阅读器各自保留设置。</p>
 <h4>设备预览</h4><div class="switcher"><button id="ocean" onclick="changeDevice(0)">掌阅 · 7 英寸</button><button id="han" onclick="changeDevice(1)">汉王 · 10 英寸</button></div>
 <h4>体验场景</h4><div class="scenes" id="scenes"></div>
 <div class="tip" id="tip"></div><div class="asidefoot"><button class="reset" onclick="resetDemo()" id="reset"></button><span>模拟数据 · 不连接设备</span></div></aside>
@@ -164,7 +164,7 @@ function draw(){
  }
  back=main?null:prev
  const sys='<div class="sys"><span>22:36</span><span class="grow"></span>'+icon(r.wifi?'wifi':'offline')+'<span>86%</span>'+icon('battery')+'</div>'
- const head=main?icon('book')+`<b>EinkSend</b><span class="grow"></span><button aria-label="修改阅读器名称" class="rename" onclick="renameHome()"><span>${esc(r.name)}</span>${icon('edit')}</button>`:'<button class="icon back" aria-label="返回" onclick="goBack()">'+icon('back')+'</button><b class="grow">'+title+'</b><button class="icon" aria-label="回到首页" onclick="go(\'home\')">'+icon('book')+'</button>'
+ const head=main?icon('book')+`<b>墨驿</b><span class="grow"></span><button aria-label="修改阅读器名称" class="rename" onclick="renameHome()"><span>${esc(r.name)}</span>${icon('edit')}</button>`:'<button class="icon back" aria-label="返回" onclick="goBack()">'+icon('back')+'</button><b class="grow">'+title+'</b><button class="icon" aria-label="回到首页" onclick="go(\'home\')">'+icon('book')+'</button>'
  $('screen').innerHTML=sys+'<div class="top">'+head+'</div><div id="view" class="page '+(main?'home':'')+'">'+(notice?'<div class="feedback" role="status">'+esc(notice)+'</div>':'')+body+'</div>'
 }
 function details(entries){return '<div class="moreinfo">'+entries.map(([a,b])=>'<p><b>'+esc(a)+'</b>'+esc(b)+'</p>').join('')+'</div>'}

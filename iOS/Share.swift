@@ -133,7 +133,7 @@ struct ShareView: View {
               Toggle("以后直接发送到所选设备", isOn: $remember)
               Button("发送") { start() }.disabled(selected.isEmpty)
             } footer: {
-              if remember { Text("全部发送成功后生效，可在 EinkSend 的「更多」中修改。") }
+              if remember { Text("全部发送成功后生效，可在墨驿的「更多」中修改。") }
             }
           }
         }
@@ -143,7 +143,7 @@ struct ShareView: View {
           Button("仅重试未完成的传输") { start() }
         }
       }
-      .navigationTitle("EinkSend").navigationBarTitleDisplayMode(.inline)
+      .navigationTitle("墨驿 · EinkSend").navigationBarTitleDisplayMode(.inline)
       .toolbar {
         Button(sending ? "停止" : "完成") {
           if sending { task?.cancel() } else { close() }
@@ -159,7 +159,7 @@ struct ShareView: View {
             $0.title.localizedStandardCompare($1.title) == .orderedAscending
           }
           guard !options.destinations.isEmpty else {
-            message = "请先在 EinkSend 中连接阅读器。"
+            message = "请先在墨驿中连接阅读器。"
             return
           }
           selected = options.quickTargets

@@ -193,7 +193,7 @@ public class ReceiverService extends Service {
         NotificationManager nm=(NotificationManager)getSystemService(NOTIFICATION_SERVICE);
         nm.createNotificationChannel(new NotificationChannel("receiver","电纸书接收服务",NotificationManager.IMPORTANCE_LOW));
         PendingIntent pi=PendingIntent.getActivity(this,0,new Intent(this,MainActivity.class),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
-        startForeground(71,new Notification.Builder(this,"receiver").setSmallIcon(android.R.drawable.ic_menu_save).setContentTitle("EinkSend").setContentText("亮屏联网时接收，熄屏暂停").setContentIntent(pi).setOngoing(true).build());
+        startForeground(71,new Notification.Builder(this,"receiver").setSmallIcon(android.R.drawable.ic_menu_save).setContentTitle("墨驿").setContentText("亮屏联网时接收，熄屏暂停").setContentIntent(pi).setOngoing(true).build());
         if(worker==null){
             worker=new ScheduledThreadPoolExecutor(1,r->new Thread(()->{
                 android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND);

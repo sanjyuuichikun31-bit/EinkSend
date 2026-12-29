@@ -1,4 +1,4 @@
-# EinkSend 1.0
+# 墨驿 · EinkSend 1.0
 
 从 Mac、iPhone 和 iPad 把书传到同一局域网内的安卓阅读器。可一次选择多台阅读器，按文件类型分别设置接收目录，也可以单独授权文件管理。
 
@@ -6,13 +6,15 @@
 
 | 目录 | 版本基线 | 运行环境 |
 | --- | --- | --- |
-| [Android](Android) | 接收端 1.0 | Android 8.0 起，需允许安装应用及访问文件 |
-| [macOS](macOS) | 菜单栏客户端 1.0（302） | Apple 芯片，macOS 14 起 |
-| [iOS](iOS) | 客户端 1.0（173） | iOS / iPadOS 16 起，包含分享和文件提供器扩展 |
+| [Android](Android) | 接收端 1.0（311） | Android 8.0 起，需允许安装应用及访问文件 |
+| [macOS](macOS) | 菜单栏客户端 1.0（303） | Apple 芯片，macOS 14 起 |
+| [iOS](iOS) | 客户端 1.0（174） | iOS / iPadOS 16 起，包含分享和文件提供器扩展 |
 
 ## 下载与安装
 
-- [前往 GitHub Releases](https://github.com/sanjyuuichikun31-bit/EinkSend/releases) · 安卓阅读器选 Android APK，Apple 芯片 Mac 选 Mac ZIP。Source code 是源码。
+墨驿是 EinkSend 的中文名。应用标识和默认收书目录沿用原设置。Mac 用户请先退出旧版 EinkSend，再将解压后的「墨驿.app」放入应用程序，避免同时启动两个版本。
+
+- [前往 GitHub Releases](https://github.com/sanjyuuichikun31-bit/EinkSend/releases/latest) · 安卓阅读器选 Android APK，Apple 芯片 Mac 选 Mac ZIP。Source code 是源码。
 - Mac 版仅作本机临时签名，未经 Apple 公证。系统可能阻止运行。请核对来源和校验值，也可以[自行编译](docs/Build.md)。
 - 安卓公开版使用独立发布签名，不能覆盖签名不同的测试版。已有用户请先备份，切勿直接卸载。
 - [iPhone 和 iPad 自签安装教程](docs/iOS-Install.md) · 需要 Mac 和 Xcode，暂无可直接安装的 IPA。
@@ -41,7 +43,7 @@
 
 ## 许可与源码共享
 
-EinkSend 公开源码，采用[自定义非商业使用与源码共享许可 1.1](LICENSE.md)。你可以免费给自己传书，也可以改代码、自行编译。个人自用的修改无需公开。
+墨驿（EinkSend）公开源码，采用[自定义非商业使用与源码共享许可 1.1](LICENSE.md)。你可以免费给自己传书，也可以改代码、自行编译。个人自用的修改无需公开。
 
 如果把修改版发给别人，请在分发时提供免费公开的对应源码链接，保留许可和权利声明，注明改动，并让接收者按相同条件继续分享。只发安装包、只贴原版仓库链接都不够。
 

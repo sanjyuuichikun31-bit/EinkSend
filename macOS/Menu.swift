@@ -33,7 +33,7 @@ extension Model {
     if settings == nil {
       let w = NSWindow(contentViewController: NSHostingController(rootView: SettingsPanel(m: self)))
       w.toolbarStyle = .unified
-      w.title = "EinkSend 设置"
+      w.title = "墨驿 设置"
       w.isReleasedWhenClosed = false
       w.center()
       settings = w
@@ -75,7 +75,7 @@ struct PopoverPanel: View {
       HStack(spacing: 12) {
         Image(systemName: "book.closed").font(.system(size: 26))
         VStack(alignment: .leading) {
-          Text("EinkSend").font(.headline)
+          Text("墨驿 · EinkSend").font(.headline)
           HStack(spacing: 5) {
             Circle().fill(m.links.isEmpty ? Color.secondary : .green).frame(width: 7, height: 7)
             Text("\(m.links.count) 台在线").font(.caption).foregroundStyle(.secondary)
@@ -169,7 +169,7 @@ struct PopoverPanel: View {
           Label("文件管理", systemImage: "folder")
         }
         Spacer()
-        Button("退出 EinkSend") { NSApp.terminate(nil) }.keyboardShortcut("q")
+        Button("退出 墨驿") { NSApp.terminate(nil) }.keyboardShortcut("q")
       }.readerControl().controlSize(.regular)
     }.padding(16).frame(width: 348, height: height)
   }
@@ -302,7 +302,7 @@ struct SettingsPanel: View {
                         try SMAppService.mainApp.unregister()
                       }
                       m.login = SMAppService.mainApp.status == .enabled
-                      if b && !m.login { m.message = "请在系统设置的登录项中允许 EinkSend" }
+                      if b && !m.login { m.message = "请在系统设置的登录项中允许 墨驿" }
                     } catch { m.message = error.localizedDescription }
                   }))
               Toggle("自动连接已配对的设备", isOn: $auto)
@@ -350,7 +350,7 @@ struct SettingsPanel: View {
               Text("在 Finder 选中文件，右键 → 服务 → 发送至我的电纸书。可在系统设置 → 键盘 → 键盘快捷键 → 服务中设置快捷键。")
             default:
               Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 84, height: 84)
-              Text("EinkSend  1.0 (302)").font(.title.bold())
+              Text("墨驿 · EinkSend 1.0 (303)").font(.title.bold())
               Text("局域网 HTTPS 传输 · SHA-256 文件校验\n配对凭据保存在钥匙串，队列及记录保存在本机。")
               Button("复制诊断摘要") {
                 let p = NSPasteboard.general

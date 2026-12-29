@@ -141,7 +141,7 @@ struct Remote{
     }
     func item(_ id:ID)async throws->Node{
         let path=try paths.path(id)
-        if path.isEmpty{return Node(paths,"",Entry(["name":"EinkSend","dir":true,"size":0])!,"root")}
+        if path.isEmpty{return Node(paths,"",Entry(["name":"墨驿","dir":true,"size":0])!,"root")}
         let parent=path.split(separator:"/").dropLast().joined(separator:"/")
         guard let found=try await children(parent).first(where:{$0.itemIdentifier==id}) else{throw NSFileProviderError(.noSuchItem)}
         return found
