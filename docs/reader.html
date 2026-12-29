@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EinkSend · 阅读器接收练习</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e7eae5;color:#202a27;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;padding:0}button:focus-visible,input:focus-visible{outline:3px solid #598770;outline-offset:2px}button:disabled{opacity:.45;cursor:default}svg{display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:1.38em;height:1.38em;flex:none}
+.shell{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:28px 24px 36px;gap:clamp(32px,7vw,112px);background:radial-gradient(ellipse at 73% 40%,#f9f9f4,transparent 59%)}
+aside{width:278px;flex:none}aside header{display:flex;align-items:center;gap:8px;font:650 18px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.45px}aside header svg{width:24px;height:24px}aside header small{margin-left:auto;letter-spacing:1.5px;font-size:10px;color:#57645d}
+h1{font-weight:600;font-size:30px;letter-spacing:-1px;margin:36px 0 6px}aside p{margin:0;color:#56645c;font-size:14px;line-height:1.8}aside h4{font-size:12px;margin:25px 0 9px;font-weight:550;color:#53625a;letter-spacing:.6px}.switcher{background:#d7ddd7;display:flex;gap:2px;padding:4px;border-radius:11px}.switcher button{flex:1;padding:8px 1px;font-size:13px;border-radius:8px}.switcher .selected{background:#fff;box-shadow:0 1px 4px #1a352014;font-weight:600}.scenes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.scenes button{border:1px solid #bfcac1;padding:10px 0;display:flex;justify-content:center;align-items:center;gap:6px;font-size:13px;border-radius:9px}.scenes svg{width:17px}.scenes button:hover{background:#ffffff89}.scenes .selected{color:white;background:#284f41;border-color:#284f41}.tip{display:flex;align-items:start;gap:9px;min-height:69px;margin-top:21px;font-size:13px;color:#45574d}.tip svg{margin-top:2px}.reset{display:flex;align-items:center;gap:6px;font-size:13px;color:#3b584a;padding:8px 0}.asidefoot{border-top:1px solid #c8cec7;display:flex;gap:8px;align-items:center;justify-content:space-between}.asidefoot span{font-size:11px;color:#65726b}
+.rig{position:relative;flex:none}.case{position:absolute;top:0;left:0;transform-origin:top left;padding:20px 53px 24px 19px;background:linear-gradient(120deg,#303130,#191a19 60%,#212221);border:1px solid #090a09;border-radius:21px;box-shadow:inset 0 0 0 2px #ffffff17,inset 0 0 0 4px #1112,0 2px 0 1px #0f100f,0 15px 26px #1e282322,0 34px 60px -18px #15271d44}
+.case.large{padding:23px 23px 36px}.keys{position:absolute;right:17px;top:50%;transform:translateY(-50%);display:grid;gap:12px}.keys button{width:20px;height:75px;background:linear-gradient(110deg,#292a29,#171817);border-radius:8px;border:1px solid #0b0b0a;color:#999;box-shadow:inset 0 1px 1px #fff2,0 1px 1px #fff1;font-size:13px}.large .keys{display:none}.large:after{content:"";width:57px;height:4px;background:#414140;border-radius:7px;position:absolute;bottom:15px;left:calc(50% - 28px)}
+#screen{width:456px;height:608px;background:#f8f8f4;color:#111;border-radius:3px;box-shadow:0 0 0 3px #111,inset 0 0 9px #0001;overflow:hidden;display:flex;flex-direction:column;font-size:17px;line-height:1.4;position:relative}
+.large #screen{width:600px;height:800px;font-size:19px}
+#screen button{border-radius:7px}#screen button:active{background:#d9d9d5}#screen button:focus-visible{outline:2px solid #111;outline-offset:-2px}#screen .primary{background:#141414;color:#fff;border:2px solid #141414}#screen .primary:active{background:#444}.sys{height:31px;display:flex;align-items:center;padding:3px 21px 0;gap:8px;font-size:13px;font-weight:560;font-variant-numeric:tabular-nums;flex:none}.sys svg{width:16px;height:16px;stroke-width:2}.sys .battery{width:23px;height:20px}.grow{flex:1;min-width:0}.top{display:flex;align-items:center;gap:8px;height:58px;padding:0 16px 0 23px;border-bottom:1.5px solid #151515;flex:none}.top b{font-size:1.21em;letter-spacing:-.5px}.top>svg{width:28px;height:28px;margin-left:-3px}.icon{display:grid;place-items:center;width:45px;height:45px}.top .back{margin-left:-13px;width:37px}.top small{font-size:14px;max-width:45%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.page{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:1;padding:0 24px 22px}.page.home{display:flex;flex-direction:column;padding-bottom:14px}.hero{display:flex;align-items:center;justify-content:space-between;gap:11px;padding:21px 0 17px;flex:none}.hero h2{font-size:1.61em;margin:0 0 8px;font-weight:650;line-height:1.32;letter-spacing:-1px}.hero p{margin:0;font-size:.89em;color:#363632;overflow-wrap:anywhere}.art{width:137px;height:105px;flex:none;stroke-width:2.1}.actions{display:flex;align-items:stretch;gap:12px;flex:none}.btn{min-height:48px;flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid #191919;padding:8px 12px;font-weight:550}.btn svg{width:21px;height:21px}.btn.narrow{flex:.7}.home .actions{margin-bottom:18px}.row{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:13px 1px;min-height:62px;overflow-wrap:anywhere}.row+ .row,.group>.row:not(:first-child){border-top:1px solid #aaa}.group{border-top:1.5px solid #222;border-bottom:1.5px solid #222}.row b{font-weight:550;display:block}.row small{font-size:.81em;color:#393936;display:block;margin-top:4px;white-space:normal}.row .right{font-size:.84em;max-width:50%;text-align:right;color:#343431}.row .arrow{width:17px;height:17px;stroke-width:2}#screen .row{border-radius:0}.row>svg:first-child{margin-left:2px}.home .group{flex:none}.home .row{min-height:63px}.meter{margin-top:auto;padding-top:15px;flex:none}.spread{display:flex;align-items:center;justify-content:space-between;gap:8px}.meter .spread{font-size:14px}.track{height:7px;border:1px solid #222;margin:9px 0 4px;border-radius:2px;overflow:hidden}.track i{display:block;background:#151515;height:100%}.large .page{padding-left:34px;padding-right:34px}.large .hero{padding:31px 0 27px}.large .art{width:177px;height:135px}.large .home .row{min-height:74px}.large .home .actions{margin-bottom:27px}.large .btn{min-height:55px}.large .top{height:68px;padding-left:31px}.large .sys{height:36px;padding-inline:30px}.large .meter .spread{font-size:16px}
+.desc{font-size:.9em;line-height:1.65;color:#363632;margin:17px 0}.section{font-size:.88em;letter-spacing:.5px;margin:22px 0 11px}.notice{border:1.5px solid #222;padding:13px 15px;font-size:.87em;margin:16px 0;border-radius:7px;overflow-wrap:anywhere}.num{font:600 1em ui-monospace,monospace;letter-spacing:1px}.digits{display:flex;justify-content:center;gap:7px;margin:19px 0 17px}.digits span{font:600 2.08em/1.55 ui-monospace,monospace;border:1.6px solid #111;width:12.8%;border-radius:6px;text-align:center}.digits span:nth-child(3){margin-right:9px}.pair{text-align:center;padding:8px 0}.pair h2{margin:19px 0 0;font-size:1.35em}.pair .desc{margin:9px 0 15px}.muted{font-size:.84em;color:#333}.info{font-size:.94em;margin:19px 0;overflow-wrap:anywhere}.center{text-align:center;padding:32px 0 20px}.center h2{font-size:1.34em;margin:12px 0}.center>svg:not(.art){width:58px;height:58px}.center .art{height:94px;width:125px}.center h2,.pair h2{overflow-wrap:anywhere}.page input{width:100%;background:none;padding:12px;font-size:1em;border:1.5px solid #111;border-radius:6px}.page .block{display:block;margin:15px 0;width:100%}.path{font-size:.9em;overflow-wrap:anywhere;margin:15px 0;padding:10px 0;border-bottom:1px solid #333}.recent{display:flex;align-items:center;gap:10px;font-size:.88em;margin-top:10px}.recent span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.recent small{flex:none}.feedback{margin-top:10px;font-size:.9em;font-weight:600}.moreinfo{font-size:.86em;line-height:1.7;overflow-wrap:anywhere}.moreinfo b{display:block;font-weight:600}.moreinfo p{margin:11px 0}.step{display:flex;gap:12px;margin:16px 0}.step>svg{margin-top:2px}.step p{margin:3px 0;font-size:.87em}.hidden,[hidden]{display:none!important}
+@media(max-width:830px){.shell{flex-direction:column;gap:18px;padding:15px 8px;justify-content:flex-start}aside{width:min(100%,530px)}aside h1,aside>p,aside h4,.tip,.asidefoot span{display:none}aside header{margin-bottom:12px}.switcher{padding:3px}.switcher button{padding:5px 0}.scenes{display:flex;overflow:auto;gap:5px;margin-top:7px}.scenes button{padding:6px 9px;flex:none;font-size:12px}.scenes svg{display:none}.asidefoot{border:0;position:absolute;top:10px;right:15px}aside header small{display:none}.case{box-shadow:inset 0 0 0 2px #ffffff17,0 7px 16px #1e282325}}
+.rename{display:flex;align-items:center;gap:8px;max-width:54%;min-height:46px;padding:0 5px;font-size:.9em}
+.rename span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rename svg{width:18px;height:18px}
+#screen .hero{width:100%;text-align:left;height:143px;box-sizing:border-box}
+#screen .hero .headline{display:flex;align-items:center;gap:9px;font-size:1.53em;font-weight:650;line-height:1.32;letter-spacing:-1px}
+#screen .hero .headline svg{width:20px;height:20px}
+#screen .hero .explain{display:block;font-size:.89em;color:#343434;margin-top:8px}
+#screen .hero.open{display:flex;align-items:stretch;flex-direction:column;justify-content:center;gap:7px;padding:0}
+#screen .hero.open .headline{font-size:1em;letter-spacing:0}
+#screen .hero.open .headline small{font-weight:400;margin-left:auto;font-size:.85em}
+.net{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:.87em;line-height:1.55}
+.net span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+#screen.large .hero,.large #screen .hero{height:193px}
+#screen .editor{display:flex;align-items:stretch;padding:8px 0;flex-direction:column;justify-content:center;gap:10px;flex:none}
+.editor label{font-size:.9em;font-weight:600}.editor input{flex:1;min-width:0}
+.editor .spread button{font-size:.93em;min-width:49px;height:44px}
+.editor .spread .primary{padding:0 10px}
+.editor #warn{font-size:.82em}
+</style></head>
+<body><div class="shell">
+<aside><a href="index.html" style="color:inherit">← 返回传书教程</a><header><span id="brand"></span>EinkSend <small>接收练习</small></header><h1>阅读器端</h1><p>点按模拟墨水屏，体验接收、配对与文件分类。两台阅读器各自保留设置。</p>
+<h4>设备预览</h4><div class="switcher"><button id="ocean" onclick="changeDevice(0)">掌阅 · 7 英寸</button><button id="han" onclick="changeDevice(1)">汉王 · 10 英寸</button></div>
+<h4>体验场景</h4><div class="scenes" id="scenes"></div>
+<div class="tip" id="tip"></div><div class="asidefoot"><button class="reset" onclick="resetDemo()" id="reset"></button><span>模拟数据 · 不连接设备</span></div></aside>
+<div class="rig" id="rig"><div id="shell" class="case"><div class="keys"><button title="向上翻页" onclick="flip(-1)">⌃</button><button title="向下翻页" onclick="flip(1)">⌄</button></div><main id="screen"></main></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),paths={
+book:'M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M4 19q0-2 2-2h13M8 3v14',
+wifi:'M2 8q10-9 20 0M5 12q7-6 14 0M8.5 16q3.5-3 7 0M12 20h.01',
+offline:'M3 3l18 18M3 8l2-1M9 4q6-2 13 4M5 12q2-2 4-2M14 10q3 0 5 2M9 16q3-3 6 0M12 20h.01',
+power:'M12 2v10M6 5a9 9 0 1 0 12 0',
+pair:'M4 3h12v12H4zM8 19h4m-2-4v4M15 17h8M19 13v8',
+devices:'M2 4h15v12H2zM5 20h9M9 16v4M15 9h7v12h-7zM18 18h1',
+folder:'M2 5h8l2 3h10v12H2zM2 11h20',
+file:'M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6',
+history:'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2',
+arrow:'M9 5l7 7-7 7',back:'M15 5l-7 7 7 7',check:'M4 12l5 5L20 5',ok:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3 3 7-7',
+image:'M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M16 8h.1',font:'M4 19L10 4h2l6 15M7 13h8M2 19h5M15 19h6',music:'M9 17V5l12-2v12M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M9 9l12-2',
+download:'M12 3v12M7 10l5 5 5-5M3 15v6h18v-6',plus:'M4 12h16M12 4v16',reset:'M3 6v6h6M3 12a9 9 0 1 1 2 6',lock:'M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6M12 7h.1',edit:'M4 16L17 3l4 4-13 13-5 1zM14 6l4 4',
+battery:'M2 6h18v12H2zM22 10v4M5 9h10v6H5z',stop:'M5 5h14v14H5z',start:'M6 4l13 8-13 8z',send:'M21 3L3 10l7 3 3 7zM10 13L21 3',trash:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7'
+}
+const icon=k=>'<svg aria-hidden="true" class="'+k+'" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>'
+const art=`<svg class="art" aria-hidden="true" viewBox="0 0 164 126">
+<path d="M12 108h143M29 114h35m34 0h38M44 102q-6-7 0-15l80-1q-7 9 0 16H44z" fill="#151515"/>
+<path d="M48 90h71m-72 4h64m-63 4h70" stroke="#f8f8f4" stroke-width="1.6"/>
+<path d="M35 85h79q8 0 8-7t-8-7H35q6 6 0 14z" fill="#f8f8f4"/>
+<path d="M36 71h75m-72 5h45m13 0h18m-76 4h38m21 0h11M81 76v16l6-5 6 5V76" fill="#151515"/>
+<g transform="rotate(-9 75 47)"><path d="M32 34q25-2 43 10 19-12 43-10v30q-23-1-43 10-20-11-43-10z" fill="#141414"/>
+<path d="M36 29q24-1 39 12 18-12 39-12v31q-22 0-39 11-17-11-39-11z" fill="#f8f8f4"/>
+<path d="M75 41v29M42 37q14 0 26 8M42 43q12 0 26 8M42 49q10 0 20 5M82 45q11-7 25-8M82 51q11-7 25-8M82 57q9-6 17-6" stroke-width="1.6"/></g>
+<g id="waves" stroke-width="3"><path d="M83 13q15-13 30 0M89 19q9-8 18 0M95 25q3-3 6 0"/></g>
+<path d="M133 70q0-16 9-23m-9 17q-13-4-9-16 10 4 9 16zm5-10q-2-17 11-20 2 12-11 20zm-3 11q4-12 18-8-5 10-18 8z" fill="#f8f8f4"/>
+<path d="M128 72h19l-3 29h-13zM130 76h15M22 45v12m-6-6h12M51 14v9m-4-4h8M144 11v10m-5-5h10M15 93h16m-8-8v16"/></svg>`
+</script>
+<script>
+const cats=[['电子书','book','Books/EinkSend','EPUB、PDF、TXT、MOBI、AZW3、CBZ 等'],['办公文档','file','Documents/EinkSend','DOCX、PPTX、XLSX、RTF、MD、CSV 等'],['图片','image','Pictures','JPG、PNG、GIF、HEIC、WEBP 等'],['音乐与音频','music','Music','MP3、FLAC、WAV、M4A、OGG 等'],['字体','font','Fonts','TTF、OTF、TTC、OTC、WOFF 等'],['其他文件','download','Download','安装包、压缩包和未归类的文件']]
+const cases=[['接收首页','book'],['首次使用','start'],['添加设备','pair'],['正在接收','download'],['网络断开','offline'],['接收目录','folder'],['授权设备','devices'],['接收记录','history']]
+const hints=['主页保留常用操作。点右上角的名称可直接改名。点接收状态可查看连接详情，再点一次收起。','此场景会重置当前模拟阅读器。按提示授予文件权限，连接第一台电脑。','六位码只用于这次演示。实际配对由发送端输入，阅读器端无需打字。','演示只在开始、校验、完成三个节点切换，不连续刷新进度条。','接收服务仍开启。模拟恢复 Wi-Fi 后，无需再次配对。','点选分类，浏览或新建文件夹。试着切换设备，查看各自的保存规则。','点按设备可以限制为仅传书，开放文件管理或撤销授权。','点开文件查看来源、大小、保存位置及校验结果。']
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
+function make(i){return {name:i?'汉王阅读器':'掌阅 Ocean 6 Pro',on:true,wifi:true,perm:true,free:i?46.8:21.6,total:i?64:32,ip:i?'192.0.2.17':'192.0.2.18',fp:i?'307B 2F31 82AC':'A73D 21F8 B5E0',routes:cats.map(c=>c[2]),dirs:['Books','Books/EinkSend','Books/专业书','Documents','Documents/EinkSend','Download','Fonts','Music','Pictures','阅读资料','阅读资料/法学','阅读资料/外语'],clients:[{name:'MacBook Air',full:true},{name:'iPad',full:false}],logs:[['旅行笔记.pdf','36.4 MB','MacBook Air','Books/EinkSend','今天  21:40'],['山间.epub','2.8 MB','iPad','Books/EinkSend','昨天  19:20'],['示例字体.ttf','8.2 MB','MacBook Air','Fonts','昨天  19:18']]}}
+let readers=[make(0),make(1)],device=0,r=readers[0],scene=0,page='home',back=null,cat=0,folder='',client=0,entry=0,expiry=0,expiryTimer,code='',stage=0,notice='',pairCount=0
+const act=(label,fn,cls='',sym='')=>'<button class="btn '+cls+'" onclick="'+fn+'">'+(sym?icon(sym):'')+label+'</button>'
+const row=(sym,label,fn,right='',small='')=>'<button class="row" onclick="'+fn+'">'+icon(sym)+'<span class="grow"><b>'+esc(label)+'</b>'+(small?'<small>'+esc(small)+'</small>':'')+'</span>'+(right?'<span class="right">'+esc(right)+'</span>':'')+icon('arrow')+'</button>'
+const group=html=>'<div class="group">'+html+'</div>'
+const desc=t=>'<p class="desc">'+t+'</p>'
+function changeDevice(i){device=i;r=readers[i];$('shell').classList.toggle('large',!!i);resize();go('home')}
+function resize(){
+ const w=device?648:530,h=device?861:654,small=innerWidth<=830
+ const scale=Math.min(1,(innerWidth-(small?18:Math.max(380,326+innerWidth*.07)))/w,Math.max(.53,(innerHeight-(small?145:64))/h))
+ $('rig').style.width=w*scale+'px';$('rig').style.height=h*scale+'px';$('shell').style.transform='scale('+scale+')'
+}
+function flip(n){const p=$('view');p.scrollTop+=n*(p.clientHeight-40)}
+function resetDemo(){readers=[make(0),make(1)];pairCount=0;changeDevice(device)}
+function choose(i){
+ if(i===1){readers[device]=make(device);r=readers[device];r.clients=[];r.logs=[];r.perm=false;r.on=false}
+ if([0,2,3,5,6,7].includes(i)){r.perm=true;r.on=true;r.wifi=true}
+ if(i===4){r.perm=true;r.on=true;r.wifi=false}
+ if(i===3)stage=0
+ if(i===2){beginPair();return}
+ go(['home','first','pair','receive','home','folders','clients','logs'][i])
+}
+let mode='summary'
+function renameHome(){mode='edit';notice='';draw();$('value').focus();$('value').select()}
+function cancelEdit(){mode='summary';draw()}
+function toggleDetails(){mode=mode==='info'?'summary':'info';notice='';draw()}
+function go(p,msg=''){
+ mode='summary'
+ if(p!=='pair'){clearTimeout(expiryTimer);code=''}
+ page=p;notice=msg;draw()
+}
+function draw(){
+ const offline=r.on&&!r.wifi
+ scene=({first:1,grant:1,pair:2,expired:2,paired:2,receive:3,folders:5,select:5,newdir:5,clients:6,client:6,revoke:6,access:6,logs:7,record:7})[page]??(offline?4:0)
+ $('ocean').classList.toggle('selected',!device);$('han').classList.toggle('selected',!!device)
+ $('scenes').innerHTML=cases.map(([t,k],i)=>'<button class="'+(scene===i?'selected':'')+'" onclick="choose('+i+')">'+icon(k)+t+'</button>').join('')
+ $('tip').innerHTML=icon('info')+'<span>'+hints[scene]+'</span>'
+ let title='',body='',prev='home',main=false
+ const link=r.clients[client],folderTitle=cats[cat][0],dest=r.routes[cat],ok=r.on&&r.wifi&&r.perm
+ if(page==='home'){
+  main=true
+  let status=!r.perm?'需要文件权限':!r.on?'接收已停止':offline?'等待 Wi-Fi':'接收已开启'
+  let sub=!r.perm?'允许保存文件后即可接收':!r.on?'已配对的设备仍会保留':offline?'联网后自动恢复接收':r.clients.length?'可接收已授权设备发来的文件':'添加设备后即可传书'
+  const buttons=!r.perm?act('授予文件权限','go(\'grant\')','primary','folder'):!r.on?act('开启接收','start()','primary','power'):offline?act('模拟恢复 Wi-Fi','restoreWifi()','primary','wifi')+act('停止接收','stopService()','narrow','stop'):act(r.clients.length?'添加设备':'添加第一台设备','beginPair()','primary','plus')+act('停止接收','stopService()','narrow','stop')
+  if(mode==='edit'){
+   body=`<div class="hero editor"><label for="value">阅读器名称</label><div class="spread"><input id="value" maxlength="44" value="${esc(r.name)}" onkeydown="if(event.key==='Enter'&&!event.isComposing)saveName()"><button onclick="cancelEdit()">取消</button><button class="primary" onclick="saveName()">保存</button></div><span id="warn" role="status">发送端会使用这个名称显示设备。</span></div>`
+  }else if(mode==='info'){
+   body=`<button class="hero open" onclick="toggleDetails()" aria-expanded="true" aria-label="收起连接详情"><span class="headline">${status}<small>${r.wifi?'Wi-Fi 已连接':'Wi-Fi 未连接'}</small><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></span><span class="net"><span>局域网地址</span><span>${ok?r.ip+':8788':'暂不可用'}</span><span>设备指纹</span><span>${r.fp}</span><span>传输保护</span><span>HTTPS · SHA-256</span></span></button>`
+  }else{
+   body=`<button class="hero" onclick="toggleDetails()" aria-expanded="false" aria-label="${status}，查看连接详情"><span class="grow"><span class="headline">${status}<svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></span><span class="explain">${sub}</span></span>${art.replace('id="waves"',ok?'id="waves"':'style="display:none"')}</button>`
+  }
+  body+='<div class="actions">'+buttons+'</div>'
+  body+=group(row('folder','接收目录',"go('folders')",'6 类文件')+row('devices','已授权设备',"go('clients')",r.clients.length+' 台')+row('history','接收记录',"go('logs')",r.logs.length+' 项'))
+  if(device&&r.logs.length)body+='<h3 class="section">最近收到</h3>'+r.logs.slice(0,2).map((e,i)=>'<button class="recent" onclick="openLog('+i+')">'+icon('file')+'<span class="grow">'+esc(e[0])+'</span><small>'+e[1]+'</small></button>').join('')
+  body+='<div class="meter"><div class="spread"><span>内部存储</span><span>可用 '+r.free+' GB / '+r.total+' GB</span></div><div class="track"><i style="width:'+Math.round(100*(1-r.free/r.total))+'%"></i></div></div>'
+ }else if(page==='first'||page==='grant'){
+  title='开始使用'
+  body='<div class="center">'+art+'<h2>把书直接传到这台阅读器</h2>'+desc('让发送设备与阅读器连接同一 Wi-Fi。')+'</div><div class="step">'+icon('folder')+'<div><b>允许访问文件</b><p>用于保存文件和选择接收目录。</p></div></div><div class="step">'+icon('lock')+'<div><b>决定谁能管理文件</b><p>新设备默认只能传书，无法查看已有文件。</p></div></div>'+act('模拟授予权限并开启接收','grant()','primary block')
+ }else if(page==='pair'){
+  title='添加设备'
+  body='<div class="pair"><h2>'+esc(r.name)+'</h2>'+desc('在发送端选择这台阅读器，核对指纹后输入配对码。')+'<div class="digits">'+code.split('').map(n=>'<span>'+n+'</span>').join('')+'</div><b>两分钟内有效 · 仅限一次</b><div class="notice">设备指纹　<span class="num">'+r.fp+'</span></div></div><div class="actions">'+act('取消',"go('home')")+act('模拟配对成功','finishPair()','primary')+'</div>'
+ }else if(page==='expired'){
+  title='添加设备';body='<div class="center">'+icon('history')+'<h2>配对码已失效</h2></div>'+act('获取新配对码','beginPair()','primary')
+ }else if(page==='paired'){
+  title='配对完成';body='<div class="center">'+icon('ok')+'<h2>'+esc(link.name)+' 已连接</h2>'+desc('当前权限为「仅传书」。可以随时在已授权设备中更改。')+'</div>'+act('完成',"go('home')",'primary block')+act('查看设备权限',"go('client')",'block')
+ }else if(page==='folders'){
+  title='接收目录';body=desc('点按分类可更改保存位置。已有文件保持原位。')+group(cats.map((c,i)=>row(c[1],c[0],'openFolder('+i+')','','/'+r.routes[i])).join(''))
+ }else if(page==='select'){
+  title=folderTitle+'目录';prev='folders'
+  const prefix=folder?folder+'/':'',children=r.dirs.filter(k=>k.startsWith(prefix)&&!k.slice(prefix.length).includes('/'))
+  body=desc(cats[cat][3])+'<div class="notice">当前设置　/'+esc(dest)+'</div><div class="path">内部存储 / '+esc(folder)+'</div><div class="actions">'+act('新建文件夹',"go('newdir')")+act('选用此目录','saveFolder()','primary')+'</div><div class="bottomline">'+act('恢复默认','defaultFolder()','block')+'</div>'+group((folder?row('back','上一级','upFolder()'):'')+children.map(k=>row('folder',k.slice(prefix.length),'enterFolder('+r.dirs.indexOf(k)+')')).join(''))+(!children.length?desc('没有子文件夹。可以直接选用当前目录。'):'')
+ }else if(page==='newdir'){
+  title='新建文件夹';prev='select'
+  body=desc('创建位置　/'+esc(folder))+`<input id="value" maxlength="44" placeholder="文件夹名称" onkeydown="if(event.key==='Enter'&&!event.isComposing)saveName()"><p class="feedback" id="warn"></p>`+act('创建并进入','saveName()','primary block')
+ }else if(page==='clients'){
+  title='已授权设备';body=desc('新设备默认仅能传书。点按设备查看或更改权限。')+group(r.clients.map((c,i)=>row('devices',c.name,'openClient('+i+')',c.full?'文件管理':'仅传书')).join(''))+(!r.clients.length?desc('还没有已授权设备。'):'')+act('添加设备','beginPair()','primary block','plus')
+ }else if(page==='client'){
+  title='设备权限';prev='clients'
+  body='<h2>'+esc(link.name)+'</h2>'+group(row('download','仅传书','limitAccess()',link.full?'':'已选择','允许发送文件，不可浏览存储内容。')+row('folder','文件管理',"go('access')",link.full?'已选择':'','可浏览、下载、上传、移动和删除文件。'))+act('撤销授权',"go('revoke')",'block','trash')
+ }else if(page==='revoke'||page==='access'){
+  const revoke=page==='revoke';prev='client';title=revoke?'撤销授权':'允许文件管理'
+  body='<div class="center">'+icon('lock')+'<h2>'+esc(link.name)+'</h2>'+desc(revoke?'撤销后，这台设备需要重新配对。已接收的文件将保留。':'此设备将可以查看和修改共享存储中的文件，包括照片、文档和电子书。请确认你信任它。')+'</div><div class="actions">'+act('取消',"go('client')")+act(revoke?'确认撤销':'允许',revoke?'removeClient()':'allowAccess()','primary')+'</div>'
+ }else if(page==='logs'){
+  title='接收记录';body=desc('已完成的本机传输')+(r.logs.length?group(r.logs.map((e,i)=>row('file',e[0],'openLog('+i+')','',e[2]+'   ·   '+e[4])).join('')):desc('还没有收到文件。'))
+ }else if(page==='record'){
+  title='文件详情';prev='logs';const e=r.logs[entry]
+  body='<div class="center">'+icon('ok')+'<h2>'+esc(e[0])+'</h2>已接收 · 完整性校验通过</div>'+details([['发送设备',e[2]],['接收时间',e[4]],['文件大小',e[1]],['保存位置','/'+e[3]+'/'+e[0]]])
+ }else if(page==='receive'){
+  title='正在接收';body='<div class="center">'+icon(stage?'lock':'download')+'<h2>'+(stage?'正在校验文件':'正在接收文件')+'</h2>'+desc('来自 MacBook Air')+'</div><div class="notice"><b>国际法笔记.epub</b><p>4.2 MB · /'+esc(r.routes[0])+'</p></div>'+act(stage?'模拟校验完成':'模拟传输完成','nextStage()','primary block')
+ }
+ back=main?null:prev
+ const sys='<div class="sys"><span>22:36</span><span class="grow"></span>'+icon(r.wifi?'wifi':'offline')+'<span>86%</span>'+icon('battery')+'</div>'
+ const head=main?icon('book')+`<b>EinkSend</b><span class="grow"></span><button aria-label="修改阅读器名称" class="rename" onclick="renameHome()"><span>${esc(r.name)}</span>${icon('edit')}</button>`:'<button class="icon back" aria-label="返回" onclick="goBack()">'+icon('back')+'</button><b class="grow">'+title+'</b><button class="icon" aria-label="回到首页" onclick="go(\'home\')">'+icon('book')+'</button>'
+ $('screen').innerHTML=sys+'<div class="top">'+head+'</div><div id="view" class="page '+(main?'home':'')+'">'+(notice?'<div class="feedback" role="status">'+esc(notice)+'</div>':'')+body+'</div>'
+}
+function details(entries){return '<div class="moreinfo">'+entries.map(([a,b])=>'<p><b>'+esc(a)+'</b>'+esc(b)+'</p>').join('')+'</div>'}
+function goBack(){if(page==='home'&&mode!=='summary')cancelEdit();else if(back)go(back)}
+function grant(){r.perm=true;r.on=true;r.wifi=true;beginPair()}
+function start(){r.on=true;go('home')}
+function stopService(){r.on=false;go('home')}
+function restoreWifi(){r.wifi=true;go('home')}
+function beginPair(){
+ if(!r.perm){go('grant');return}
+ if(!r.on||!r.wifi){go('home','请先开启接收并连接 Wi-Fi。');return}
+ clearTimeout(expiryTimer);expiry=Date.now()+120000;code=String(246810+(pairCount++%80)*317)
+ expiryTimer=setTimeout(()=>{if(page==='pair')go('expired')},120000);go('pair')
+}
+function finishPair(){if(page!=='pair'||!code||Date.now()>=expiry){go('expired');return}
+ client=r.clients.length;r.clients.push({name:'Mac · '+code.slice(-4),full:false});go('paired')}
+function openFolder(i){cat=i;folder='';go('select')}
+function enterFolder(i){folder=r.dirs[i];go('select')}
+function upFolder(){folder=folder.split('/').slice(0,-1).join('/');go('select')}
+function saveFolder(){r.routes[cat]=folder;go('folders','已保存'+cats[cat][0]+'目录。')}
+function defaultFolder(){r.routes[cat]=cats[cat][2];go('folders','已恢复默认目录。')}
+function saveName(){
+ let name=$('value').value.trim(),next=(folder?folder+'/':'')+name
+ if(!name){$('warn').textContent='名称不能为空。';return}
+ if(page==='newdir'&&(/^[. ]|[\/\\]/.test(name)||r.dirs.includes(next)&&page==='newdir'||page==='newdir'&&!folder&&['android','einksend trash'].includes(name.toLowerCase()))){$('warn').textContent='请输入有效且不重复的名称。';return}
+ if(page==='newdir'){r.dirs.push(next);folder=next;go('select')}else{r.name=name;go('home')}
+}
+function openClient(i){client=i;go('client')}
+function limitAccess(){r.clients[client].full=false;go('client','已改为仅传书。')}
+function allowAccess(){r.clients[client].full=true;go('client','已允许文件管理。')}
+function removeClient(){r.clients.splice(client,1);go('clients','授权已撤销。')}
+function openLog(i){entry=i;go('record')}
+function nextStage(){if(!stage){stage=1;go('receive');return}r.logs.unshift(['国际法笔记.epub','4.2 MB','MacBook Air',r.routes[0],'刚刚']);openLog(0)}
+$('brand').innerHTML=icon('book');$('reset').innerHTML=icon('reset')+'重置演示'
+window.addEventListener('resize',resize);document.addEventListener('keydown',e=>{if(e.key==='Escape')goBack()})
+changeDevice(0)
+</script></body></html>

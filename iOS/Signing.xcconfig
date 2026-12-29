@@ -1,0 +1,3 @@
+// Override these values in Local.xcconfig, which is ignored by Git.
+EINKSEND_ID = org.example.EinkSend
+#include? "Local.xcconfig"
