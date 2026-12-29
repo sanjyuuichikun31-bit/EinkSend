@@ -10,6 +10,13 @@
 | [macOS](macOS) | 菜单栏客户端 1.0（302） | Apple 芯片，macOS 14 起 |
 | [iOS](iOS) | 客户端 1.0（173） | iOS / iPadOS 16 起，包含分享和文件提供器扩展 |
 
+## 下载与安装
+
+- [前往 GitHub Releases](https://github.com/sanjyuuichikun31-bit/EinkSend/releases) · 安卓阅读器选 Android APK，Apple 芯片 Mac 选 Mac ZIP。Source code 是源码。
+- Mac 版仅作本机临时签名，未经 Apple 公证。系统可能阻止运行。请核对来源和校验值，也可以[自行编译](docs/Build.md)。
+- 安卓公开版使用独立发布签名，不能覆盖签名不同的测试版。已有用户请先备份，切勿直接卸载。
+- [iPhone 和 iPad 自签安装教程](docs/iOS-Install.md) · 需要 Mac 和 Xcode，暂无可直接安装的 IPA。
+
 ## 不装应用，先试一次
 
 下载并解压仓库，双击打开 [docs/index.html](docs/index.html)。在 GitHub 文件页看到的是源码，请保留整个 docs 目录。

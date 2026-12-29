@@ -26,7 +26,7 @@ cat >"$app/Info.plist" <<'PLIST'
 <key>NSRequiredContext</key><dict><key>NSApplicationIdentifier</key><string>com.apple.finder</string></dict>
 </dict></array>
 <key>CFBundleIconName</key><string>AppIcon</string>
-<key>CFBundleShortVersionString</key><string>3.0</string><key>CFBundleIconFile</key><string>AppIcon</string>
+<key>CFBundleShortVersionString</key><string>1.0</string><key>CFBundleIconFile</key><string>AppIcon</string>
 </dict></plist>
 PLIST
 swiftc -target arm64-apple-macos14.0 -module-cache-path "$stage/ModuleCache" -parse-as-library Migration.swift Mac.swift Files.swift Entry.swift Menu.swift -o "$app/MacOS/EinkSend"
